@@ -34,13 +34,13 @@ const SITE = {
 
 // PLACEHOLDER PRICES (INR) and durations — replace with your real fees.
 // Default price/duration comes from the course level; use PRICE_OVERRIDE for one-offs.
-const PRICE_BY_LEVEL    = { Program: 45000 };
+const PRICE_BY_LEVEL    = { Masters: 45000 };
 const WEEKS_BY_LEVEL    = { Certified: 12,    Masters: 24,    PG: 32,    Professional: 24,    Diploma: 36,    Program: 16 };
 // GST added on top of the course fee (placeholder rate; confirm with your accountant).
 const GST_RATE = 0.18;
 // Optional instalment plan shown on "Buy now": first payment is a % of the total, the balance is collected by your team.
 const INSTALMENT = { enabled: true, firstPct: 50 };
-const WEEKS_OVERRIDE    = { "Python Full Stack": 24, "Data Science": 28, "Data Analytics": 20, "AWS & DevOps": 24, "Cyber Security": 24 };
+const WEEKS_OVERRIDE    = { "Python Full Stack": 20, "Data Science": 28, "Data Analytics": 20, "AWS & DevOps": 20, "Cyber Security": 34 };
 const PRICE_OVERRIDE    = {
   // "Masters in Python": 28000,
 };
