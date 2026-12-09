@@ -34,7 +34,7 @@ const SITE = {
 
 // PLACEHOLDER PRICES (INR) and durations — replace with your real fees.
 // Default price/duration comes from the course level; use PRICE_OVERRIDE for one-offs.
-const PRICE_BY_LEVEL    = { Certified: 15000, Masters: 30000, PG: 40000, Professional: 30000, Diploma: 45000, Program: 25000 };
+const PRICE_BY_LEVEL    = { Program: 45000 };
 const WEEKS_BY_LEVEL    = { Certified: 12,    Masters: 24,    PG: 32,    Professional: 24,    Diploma: 36,    Program: 16 };
 // GST added on top of the course fee (placeholder rate; confirm with your accountant).
 const GST_RATE = 0.18;
