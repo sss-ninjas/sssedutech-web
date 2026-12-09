@@ -57,16 +57,7 @@ const COURSES = [
     "Professional Program in BIM Engineer","Professional Program in Architectural Design",
     "Certified Structural Design & Analysis","Certified Building Design","Certified Interior Design"
   ]},
-  {cat:"Programming", ico:"💻", items:[
-    "Certified in Python","Masters in Python","Certified in Java","Masters in Java",
-    "Certified in PHP & Laravel","Certified in WordPress","Certified in .NET Developer",
-    "Masters in .NET Developer","Certified in Android App Development","Certified in Flutter App Development",
-    "Certified in Web Design & Development","Masters in Web Design & Development",
-    "Certified in MEAN","Certified in MERN","Certified in Software Testing","Masters in Software Testing"
-  ]},
-  {cat:"Data Science", ico:"📊", items:[
-    "Certified in Data Science","Masters in Data Science","Certified in Data Analytics","Certified in Business Analytics"
-  ]},
+  
   {cat:"UI / UX", ico:"🎨", items:["Certified in UI/UX","Masters in UI/UX"]},
   {cat:"Cloud", ico:"☁️", items:[
     "Certified in AWS","Masters in AWS & DevOps","Certified in Azure","Masters in Azure & DevOps"
