@@ -32,18 +32,109 @@ const SITE = {
   }
 };
 
-// PLACEHOLDER PRICES (INR) and durations — replace with your real fees.
-// Default price/duration comes from the course level; use PRICE_OVERRIDE for one-offs.
-const PRICE_BY_LEVEL    = { Masters: 45000 };
+// ======================================================================
+// COURSE FEES (INR) — fill these in yourself, one line per course.
+// ----------------------------------------------------------------------
+// Type the fee as a plain number between the quotes, e.g.  "Certified in Python": 18500,
+// Leave it empty ("") and that course shows "Fee: contact us" with an enquiry button,
+// and it cannot be added to the cart or bought online until you add a fee.
+// Fees are the base course fee; GST is added on top automatically.
+// ======================================================================
+const COURSE_FEES = {
+  // ---- IT ----
+  "Python Full Stack": "45,000",
+  "Data Science": "",
+  "Data Analytics": "",
+  "AWS & DevOps": "",
+  "Cyber Security": "",
+  // ---- Mechanical & Design ----
+  "Certified Product Design": "",
+  "Masters in Industrial Design": "",
+  "Masters in Automotive Design": "",
+  "Certified in CAE": "",
+  "PG Program in Hybrid Vehicle Design & Analysis": "",
+  "Masters in R&D Design": "",
+  "Certified in Wiring Harness Design": "",
+  "Certified CAM Programmer": "",
+  "Masters in CAD / CAM Engineer": "",
+  "Professional Program in BIM Engineer": "",
+  "Professional Program in Architectural Design": "",
+  "Certified Structural Design & Analysis": "",
+  "Certified Building Design": "",
+  "Certified Interior Design": "",
+  // ---- Programming ----
+  "Certified in Python": "",
+  "Masters in Python": "",
+  "Certified in Java": "",
+  "Masters in Java": "",
+  "Certified in PHP & Laravel": "",
+  "Certified in WordPress": "",
+  "Certified in .NET Developer": "",
+  "Masters in .NET Developer": "",
+  "Certified in Android App Development": "",
+  "Certified in Flutter App Development": "",
+  "Certified in Web Design & Development": "",
+  "Masters in Web Design & Development": "",
+  "Certified in MEAN": "",
+  "Certified in MERN": "",
+  "Certified in Software Testing": "",
+  "Masters in Software Testing": "",
+  // ---- Data Science ----
+  "Certified in Data Science": "",
+  "Masters in Data Science": "",
+  "Certified in Data Analytics": "",
+  "Certified in Business Analytics": "",
+  // ---- UI / UX ----
+  "Certified in UI/UX": "",
+  "Masters in UI/UX": "",
+  // ---- Cloud ----
+  "Certified in AWS": "",
+  "Masters in AWS & DevOps": "",
+  "Certified in Azure": "",
+  "Masters in Azure & DevOps": "",
+  // ---- Networking ----
+  "Certified in Networking": "",
+  // ---- Digital Marketing ----
+  "Certified in Digital Marketing": "",
+  "Masters in Digital Marketing": "",
+  // ---- Agile ----
+  "Certified in Scrum": "",
+  // ---- Automation ----
+  "Certified in RPA": "",
+  "Certified in Industrial Automation": "",
+  "Masters in Industrial Automation": "",
+  "Certified in Automation": "",
+  "Certified in Robotics": "",
+  // ---- Embedded ----
+  "Certified in Embedded System": "",
+  "Masters in Embedded System": "",
+  "Certified in IoT": "",
+  "Masters in IoT": "",
+  "Certified in PCB": "",
+  "Masters in PCB": "",
+  "VLSI": "",
+  // ---- Simulation ----
+  "Certified in Simulation Analysis": "",
+  "Masters in Simulation Analysis": "",
+  // ---- Automotive Embedded ----
+  "Diploma in Automotive Embedded & EV": "",
+  // ---- Electronics ----
+  "Masters in LabVIEW": "",
+  "Certified in E3D": "",
+  "Certified in SP3D": "",
+  "Certified in PDMS": "",
+  "Certified in MEP": "",
+  "Certified in HVAC": "",
+  "Certified in E-CAD": "",
+  "Masters in E-CAD": "",
+};
+
 const WEEKS_BY_LEVEL    = { Certified: 12,    Masters: 24,    PG: 32,    Professional: 24,    Diploma: 36,    Program: 16 };
 // GST added on top of the course fee (placeholder rate; confirm with your accountant).
 const GST_RATE = 0.18;
 // Optional instalment plan shown on "Buy now": first payment is a % of the total, the balance is collected by your team.
 const INSTALMENT = { enabled: true, firstPct: 50 };
-const WEEKS_OVERRIDE    = { "Python Full Stack": 20, "Data Science": 28, "Data Analytics": 20, "AWS & DevOps": 20, "Cyber Security": 34 };
-const PRICE_OVERRIDE    = {
-  // "Masters in Python": 28000,
-};
+const WEEKS_OVERRIDE    = { "Python Full Stack": 24, "Data Science": 28, "Data Analytics": 20, "AWS & DevOps": 24, "Cyber Security": 24 };
 
 /* ---------- Course catalogue (categories → programs) ---------- */
 const COURSES = [
@@ -57,7 +148,16 @@ const COURSES = [
     "Professional Program in BIM Engineer","Professional Program in Architectural Design",
     "Certified Structural Design & Analysis","Certified Building Design","Certified Interior Design"
   ]},
-  
+  {cat:"Programming", ico:"💻", items:[
+    "Certified in Python","Masters in Python","Certified in Java","Masters in Java",
+    "Certified in PHP & Laravel","Certified in WordPress","Certified in .NET Developer",
+    "Masters in .NET Developer","Certified in Android App Development","Certified in Flutter App Development",
+    "Certified in Web Design & Development","Masters in Web Design & Development",
+    "Certified in MEAN","Certified in MERN","Certified in Software Testing","Masters in Software Testing"
+  ]},
+  {cat:"Data Science", ico:"📊", items:[
+    "Certified in Data Science","Masters in Data Science","Certified in Data Analytics","Certified in Business Analytics"
+  ]},
   {cat:"UI / UX", ico:"🎨", items:["Certified in UI/UX","Masters in UI/UX"]},
   {cat:"Cloud", ico:"☁️", items:[
     "Certified in AWS","Masters in AWS & DevOps","Certified in Azure","Masters in Azure & DevOps"
@@ -451,6 +551,15 @@ function buildRoadmap(course){
   return phases;
 }
 
+/* Fee lookup: a positive number, or null when you have not entered a fee yet */
+function feeOf(name){
+  const raw = COURSE_FEES[name];
+  const n = typeof raw === "number" ? raw : parseFloat(String(raw ?? "").replace(/[^0-9.]/g, ""));
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
+const hasFee = c => c.price !== null;
+const enquiryLink = c => `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hi, please share the fee details for " + c.name)}`;
+
 /* Flat list of all courses with derived fields */
 const ALL_COURSES = [];
 const BY_SLUG = {};
@@ -459,7 +568,7 @@ COURSES.forEach((c, ci) => c.items.forEach(name => {
   const course = {
     slug: slugify(name), name, cat: c.cat, ico: c.ico, ci, level,
     weeks: WEEKS_OVERRIDE[name] ?? WEEKS_BY_LEVEL[level],
-    price: PRICE_OVERRIDE[name] ?? PRICE_BY_LEVEL[level]
+    price: feeOf(name)
   };
   course.roadmap = buildRoadmap(course);
   ALL_COURSES.push(course);
@@ -470,7 +579,7 @@ const durationText = w => w >= 4 ? `${Math.round(w/4)} months` : `${w} weeks`;
 /* ---------- Fees ---------- */
 const gstOf   = fee => Math.round(fee * GST_RATE);
 const totalOf = fee => fee + gstOf(fee);
-const feeSum  = slugs => slugs.reduce((t, x) => t + BY_SLUG[x].price, 0);
+const feeSum  = slugs => slugs.reduce((t, x) => t + (BY_SLUG[x].price || 0), 0);
 const payNowOf = (total, plan) => plan === "part" ? Math.round(total * INSTALMENT.firstPct / 100) : total;
 const gstLabel = `GST (${Math.round(GST_RATE*100)}%)`;
 
@@ -488,9 +597,13 @@ function cardHTML(c){
       <p class="cc-meta">${durationText(c.weeks)} · Classroom or online-live</p>
       <div class="cc-badges"><span>Placement Assistance</span><span>Industry Certificate</span></div>
       <div class="cc-foot">
-        <div class="cc-price">${inr(c.price)}<small> + GST</small></div>
+        ${hasFee(c)
+          ? `<div class="cc-price">${inr(c.price)}<small> + GST</small></div>`
+          : `<div class="cc-price cc-price-na">Fee: contact us</div>`}
         <a href="#course/${c.slug}" class="cc-more">Roadmap &amp; fees</a>
-        <button class="cc-add" data-add="${c.slug}" aria-label="Add ${esc(c.name)} to cart">Add to cart</button>
+        ${hasFee(c)
+          ? `<button class="cc-add" data-add="${c.slug}" aria-label="Add ${esc(c.name)} to cart">Add to cart</button>`
+          : `<a class="cc-add" target="_blank" rel="noopener" href="${enquiryLink(c)}">Enquire</a>`}
       </div>
     </article>`;
 }
@@ -554,10 +667,11 @@ function toast(msg){
 
 /* ---------- Cart ---------- */
 let cart = [];
-try { cart = JSON.parse(localStorage.getItem("sss_cart") || "[]").filter(s => BY_SLUG[s]); } catch(e){ cart = []; }
+try { cart = JSON.parse(localStorage.getItem("sss_cart") || "[]").filter(s => BY_SLUG[s] && hasFee(BY_SLUG[s])); } catch(e){ cart = []; }
 const saveCart = () => { try { localStorage.setItem("sss_cart", JSON.stringify(cart)); } catch(e){} };
 
 function addToCart(slug){
+  if(!hasFee(BY_SLUG[slug])){ window.open(enquiryLink(BY_SLUG[slug]), "_blank", "noopener"); return; }
   if(cart.includes(slug)){ toast("Already in your cart"); openCart(); return; }
   cart.push(slug); saveCart(); renderCart(); toast("Added to cart");
 }
@@ -602,8 +716,9 @@ function showCourse(c){
   currentCourse = c;
   const v = document.getElementById("courseView");
   const wasHidden = v.hidden;
-  const gst = gstOf(c.price), total = totalOf(c.price);
-  const first = payNowOf(total, "part");
+  const priced = hasFee(c);
+  const gst = priced ? gstOf(c.price) : 0, total = priced ? totalOf(c.price) : 0;
+  const first = priced ? payNowOf(total, "part") : 0;
   const secLink = "#section/" + slugify(c.cat);
   v.innerHTML = `
     <div class="cv-inner">
@@ -631,16 +746,22 @@ function showCourse(c){
           <h2>Fee structure</h2>
           <table class="fee-table">
             <tbody>
+              ${priced ? `
               <tr><td>Course fee</td><td>${inr(c.price)}</td></tr>
               <tr><td>${gstLabel}</td><td>${inr(gst)}</td></tr>
               <tr class="fee-total"><td>Total payable</td><td>${inr(total)}</td></tr>
-              ${INSTALMENT.enabled ? `<tr><td>Instalment option</td><td>${inr(first)} now, ${inr(total-first)} later</td></tr>` : ""}
+              ${INSTALMENT.enabled ? `<tr><td>Instalment option</td><td>${inr(first)} now, ${inr(total-first)} later</td></tr>` : ""}`
+              : `
+              <tr><td>Course fee</td><td class="fee-empty">—</td></tr>
+              <tr><td>${gstLabel}</td><td class="fee-empty">—</td></tr>
+              <tr class="fee-total"><td>Total payable</td><td class="fee-empty">—</td></tr>`}
             </tbody>
           </table>
-          <p class="cv-sub">Fee includes training, live projects, the Pumo Technovation certificate and placement assistance.</p>
+          <p class="cv-sub">${priced ? "Fee includes" : "Once confirmed, the fee will include"} training, live projects, the Pumo Technovation certificate and placement assistance.</p>
         </div>
 
         <aside class="cv-buy" aria-label="Purchase options">
+          ${priced ? `
           <div class="cv-price">${inr(total)}</div>
           <p class="cv-price-note">${inr(c.price)} + ${inr(gst)} GST</p>
           ${INSTALMENT.enabled ? `
@@ -650,8 +771,12 @@ function showCourse(c){
             <label><input type="radio" name="plan" value="part"> Pay ${inr(first)} now, balance later</label>
           </fieldset>` : ""}
           <button class="btn btn-primary cv-btn" data-buy="${c.slug}">Buy now</button>
-          <button class="btn btn-ghost cv-btn" data-add="${c.slug}">Add to cart</button>
-          <a class="cv-enq" target="_blank" rel="noopener" href="https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hi, I want to know more about " + c.name)}">Ask a question on WhatsApp</a>
+          <button class="btn btn-ghost cv-btn" data-add="${c.slug}">Add to cart</button>`
+          : `
+          <div class="cv-price cv-price-na">Fee: contact us</div>
+          <p class="cv-price-note">Share your details and our team will confirm the fee.</p>
+          <a class="btn btn-primary cv-btn" target="_blank" rel="noopener" href="${enquiryLink(c)}">Enquire on WhatsApp</a>`}
+          ${priced ? `<a class="cv-enq" target="_blank" rel="noopener" href="https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hi, I want to know more about " + c.name)}">Ask a question on WhatsApp</a>` : ""}
           <ul class="cv-incl">
             <li>Certificate under Pumo Technovation</li>
             <li>Live projects and mentor reviews</li>
@@ -701,7 +826,7 @@ document.addEventListener("click", e => {
   const t = e.target;
   const add = t.closest("[data-add]"); if(add){ addToCart(add.dataset.add); return; }
   const buy = t.closest("[data-buy]");
-  if(buy){ const p = document.querySelector('input[name="plan"]:checked'); openCheckout([buy.dataset.buy], p ? p.value : "full"); return; }
+  if(buy){ if(!hasFee(BY_SLUG[buy.dataset.buy])) return; const p = document.querySelector('input[name="plan"]:checked'); openCheckout([buy.dataset.buy], p ? p.value : "full"); return; }
   const rm = t.closest("[data-remove]"); if(rm){ removeFromCart(rm.dataset.remove); return; }
   if(t.closest("[data-open-cart]")){ openCart(); return; }
   if(t.closest("[data-close-cart]")){ closeCart(); return; }
@@ -718,5 +843,3 @@ document.addEventListener("keydown", e => {
 addEventListener("hashchange", route);
 renderCart();
 route();
-
-
