@@ -621,3 +621,120 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
   .ord{flex-direction:column}.ord-r{text-align:left}
 }
 .nav-acct.in{border-color:var(--gold);color:var(--gold)}
+
+/* Courses whose fee has not been entered yet */
+.cc-price-na{font-size:14px;font-weight:600;color:var(--muted2)}
+.cv-price-na{font-size:24px;font-weight:700;color:var(--muted2)}
+.fee-table .fee-empty{color:var(--muted2)}
+a.cc-add{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+
+/* =========================================================
+   HERO — "200% PLACEMENT OPPORTUNITIES" / Who can apply panel
+   ========================================================= */
+.hero-careers{
+  width:100%;max-width:560px;margin-inline:auto;
+  padding:28px;border:1px solid var(--line);border-radius:24px;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+  backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,.45);
+  display:flex;flex-direction:column;gap:22px;text-align:left;
+}
+
+/* heading block */
+.career-panel-head{display:flex;flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:10px}
+.career-panel-head .career-eyebrow,.career-panel-head h2{flex:0 0 100%}
+.career-panel-head .career-eyebrow{width:fit-content;flex:0 0 auto;margin-bottom:2px}
+.career-panel-head h2{margin:6px 0 4px}
+.career-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:8px 14px;border:1px solid rgba(245,179,1,.35);border-radius:99px;
+  background:rgba(245,179,1,.08);color:var(--gold);
+  font-size:12px;font-weight:700;letter-spacing:.08em;line-height:1.3;text-transform:uppercase;
+}
+.career-eyebrow .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold);animation:pulse 2s ease-in-out infinite}
+.career-panel-head h2{font-family:'Poppins';font-weight:800;font-size:clamp(24px,3vw,32px);line-height:1.15;margin:4px 0 2px}
+/* the "Who can apply" lines are <h> tags in the HTML: show them as tidy pills in one wrapped row */
+.career-panel-head h{
+  display:inline-block;margin:0;padding:7px 14px;
+  border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.04);
+  color:var(--muted);font-size:13.5px;font-weight:500;line-height:1.3;text-transform:none;
+}
+.career-panel-head h br{display:none}
+
+/* step 1: sector chooser */
+.career-sectors{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.career-sector{
+  display:flex;align-items:center;gap:12px;width:100%;min-height:78px;padding:14px 16px;
+  border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.04);
+  color:#fff;text-align:left;cursor:pointer;transition:.25s;
+}
+.career-sector:hover{border-color:var(--gold);background:rgba(245,179,1,.08);transform:translateY(-2px)}
+
+/* shared icon / text / arrow */
+.career-icon{
+  flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;
+  background:rgba(245,179,1,.12);color:var(--gold);font-size:20px;line-height:1;
+}
+.career-info{flex:1;min-width:0;display:block}
+.career-info h3{font-family:'Poppins';font-size:14px;font-weight:700;line-height:1.25;margin:0 0 3px;overflow-wrap:anywhere}
+.career-info p{font-size:12.5px;line-height:1.4;color:var(--muted2);margin:0}
+.career-info p span{margin:0 4px;color:var(--gold)}
+.career-arrow{flex:none;color:var(--gold);font-size:18px;transition:transform .25s}
+.career-sector:hover .career-arrow{transform:translateX(4px)}
+
+/* step 2: openings list */
+.career-sector-panel[hidden]{display:none}
+.career-openings{display:flex;flex-direction:column;gap:12px}
+.career-opening{
+  display:flex;align-items:center;gap:14px;padding:14px 16px;
+  border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.04);transition:.25s;
+}
+.career-opening:hover{border-color:rgba(245,179,1,.5);background:rgba(245,179,1,.06)}
+.career-apply,.career-send-cv{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:9px 16px;border-radius:99px;border:1px solid var(--gold);
+  background:transparent;color:var(--gold);font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;transition:.25s;
+}
+.career-apply:hover,.career-send-cv:hover{background:var(--gold);color:#000}
+
+/* footer row */
+.career-panel-footer{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted2);
+}
+.career-panel-footer > span{flex:1 1 180px;line-height:1.4}
+.career-back{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:99px;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);color:#fff;
+  font-size:12px;font-weight:700;letter-spacing:.06em;cursor:pointer;transition:.25s;
+}
+.career-back[hidden]{display:none}
+.career-back:hover{border-color:var(--gold);color:var(--gold)}
+
+/* tablet & mobile: panel sits under the hero text, centred */
+@media(max-width:1024px){
+  .hero-careers{max-width:640px}
+}
+@media(max-width:640px){
+  .hero-careers{padding:20px;border-radius:20px;gap:18px}
+  .career-sectors{grid-template-columns:1fr}
+  .career-opening{flex-wrap:wrap}
+  .career-opening .career-info{flex:1 1 calc(100% - 70px)}
+  .career-opening .career-apply{margin-left:58px}
+  .career-panel-footer{flex-direction:column;align-items:stretch;text-align:center}
+  .career-send-cv{width:100%}
+}
+
+/* ---- polish: match the rest of the site (gold accent, even buttons) ---- */
+.hero-careers{position:relative;overflow:hidden}
+.hero-careers::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2),transparent)}
+.career-sectors[hidden]{display:none}
+.career-sector{align-items:center}
+.career-sector .career-info h3{white-space:nowrap}
+.career-sector .career-info p{white-space:nowrap}
+@media(max-width:1180px) and (min-width:1025px){.career-sector .career-info p{white-space:normal}}
+.career-panel-head h[hidden]{display:none}
+.career-panel-footer > span{flex:1 1 120px}
+.career-panel-footer .career-send-cv{margin-left:auto}
+.career-sectors{grid-template-columns:repeat(2,minmax(0,1fr))}
+.career-sector .career-info p{white-space:normal}
+@media(max-width:640px){.career-sectors{grid-template-columns:1fr}}
