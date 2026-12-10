@@ -62,49 +62,23 @@ const COURSE_FEES = {
   "Certified Structural Design & Analysis": "",
   "Certified Building Design": "",
   "Certified Interior Design": "",
-  // ---- Programming ----
-  "Certified in Python": "",
-  "Masters in Python": "",
-  "Certified in Java": "",
-  "Masters in Java": "",
-  "Certified in PHP & Laravel": "",
-  "Certified in WordPress": "",
-  "Certified in .NET Developer": "",
-  "Masters in .NET Developer": "",
-  "Certified in Android App Development": "",
-  "Certified in Flutter App Development": "",
-  "Certified in Web Design & Development": "",
-  "Masters in Web Design & Development": "",
-  "Certified in MEAN": "",
-  "Certified in MERN": "",
-  "Certified in Software Testing": "",
-  "Masters in Software Testing": "",
-  // ---- Data Science ----
-  "Certified in Data Science": "",
-  "Masters in Data Science": "",
-  "Certified in Data Analytics": "",
-  "Certified in Business Analytics": "",
+ 
+ 
   // ---- UI / UX ----
-  "Certified in UI/UX": "",
   "Masters in UI/UX": "",
-  // ---- Cloud ----
-  "Certified in AWS": "",
-  "Masters in AWS & DevOps": "",
-  "Certified in Azure": "",
-  "Masters in Azure & DevOps": "",
+  
   // ---- Networking ----
   "Certified in Networking": "",
-  // ---- Digital Marketing ----
-  "Certified in Digital Marketing": "",
-  "Masters in Digital Marketing": "",
-  // ---- Agile ----
-  "Certified in Scrum": "",
+
+   
   // ---- Automation ----
   "Certified in RPA": "",
   "Certified in Industrial Automation": "",
   "Masters in Industrial Automation": "",
   "Certified in Automation": "",
   "Certified in Robotics": "",
+
+   
   // ---- Embedded ----
   "Certified in Embedded System": "",
   "Masters in Embedded System": "",
@@ -113,9 +87,8 @@ const COURSE_FEES = {
   "Certified in PCB": "",
   "Masters in PCB": "",
   "VLSI": "",
-  // ---- Simulation ----
-  "Certified in Simulation Analysis": "",
-  "Masters in Simulation Analysis": "",
+
+   
   // ---- Automotive Embedded ----
   "Diploma in Automotive Embedded & EV": "",
   // ---- Electronics ----
